@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 6763, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 6784, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 292.2 h on 132,369,148 examples (started 2026-10-27, updated 2026-11-29 07:26 UTC)
+- **Trained for:** 293.0 h on 132,779,602 examples (started 2026-10-27, updated 2026-11-29 08:27 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×2.37
-- `noise:correction` ×2.09
-- `kind:qnh` ×1.84
-- `kind:direct_to` ×1.54
-- `noise:truncate` ×1.26
-- `kind:hold_short` ×1.15
-- `kind:runway` ×1.08
-- `noise:misheard` ×1.08
+- `kind:line_up` ×1.58
+- `kind:runway` ×1.43
+- `noise:repeat` ×1.36
+- `kind:cleared_to_land` ×1.32
+- `kind:cleared_for_takeoff` ×1.3
+- `kind:hold_short` ×1.17
+- `kind:heading` ×1.12
+- `kind:qnh` ×1.11
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 6763 | 4 | 97.5% | 95.6% |  |  |
-| 6762 | 4 | 97.6% | 97.5% |  |  |
-| 6761 | 4 | 97.5% | 95.1% |  |  |
-| 6760 | 4 | 97.6% | 97.0% |  |  |
-| 6759 | 4 | 97.6% | 98.0% |  |  |
-| 6758 | 4 | 97.7% | 95.6% |  |  |
-| 6757 | 4 | 97.8% | 98.0% |  |  |
-| 6756 | 4 | 97.5% | 95.6% |  |  |
-| 6755 | 4 | 97.8% | 96.5% |  |  |
-| 6754 | 4 | 97.5% | 96.1% |  |  |
-| 6753 | 4 | 97.3% | 96.5% |  |  |
-| 6752 | 4 | 97.8% | 96.5% |  |  |
-| 6751 | 4 | 97.7% | 95.1% |  |  |
-| 6750 | 4 | 97.5% | 96.0% |  |  |
-| 6749 | 4 | 97.5% | 95.6% |  |  |
+| 6784 | 4 | 97.7% | 95.6% |  |  |
+| 6783 | 4 | 97.7% | 96.1% |  |  |
+| 6782 | 4 | 97.7% | 97.1% |  |  |
+| 6781 | 4 | 97.8% | 97.0% |  |  |
+| 6780 | 4 | 97.7% | 96.1% |  |  |
+| 6779 | 4 | 97.5% | 95.6% |  |  |
+| 6778 | 4 | 97.8% | 95.6% |  |  |
+| 6777 | 4 | 97.5% | 96.1% |  |  |
+| 6776 | 4 | 97.7% | 97.1% |  |  |
+| 6775 | 4 | 97.8% | 96.1% |  |  |
+| 6774 | 4 | 97.6% | 96.1% |  |  |
+| 6773 | 4 | 97.7% | 96.1% |  |  |
+| 6772 | 4 | 97.6% | 96.5% |  |  |
+| 6771 | 4 | 97.5% | 98.0% |  |  |
+| 6770 | 4 | 97.7% | 96.1% |  |  |

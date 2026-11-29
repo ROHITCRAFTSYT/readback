@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 6817, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 6823, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 296.1 h on 133,424,410 examples (started 2026-10-27, updated 2026-11-29 11:46 UTC)
+- **Trained for:** 297.1 h on 133,541,560 examples (started 2026-10-27, updated 2026-11-29 12:58 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,13 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×2.66
-- `kind:hold_short` ×2.58
-- `kind:line_up` ×1.48
-- `noise:truncate` ×1.39
-- `kind:direct_to` ×1.23
-- `kind:speed` ×1.18
-- `kind:frequency` ×1.0
+- `kind:cleared_to_land` ×2.52
+- `kind:direct_to` ×1.59
+- `kind:line_up` ×1.43
+- `noise:truncate` ×1.42
+- `kind:cleared_for_takeoff` ×1.41
+- `noise:misheard` ×1.37
+- `kind:altitude` ×1.2
+- `noise:greeting` ×1.15
 
 ## Daily fresh checks
 
@@ -78,6 +79,12 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 6823 | 4 | 97.8% | 96.5% |  |  |
+| 6822 | 4 | 97.6% | 96.0% |  |  |
+| 6821 | 4 | 97.6% | 98.0% |  |  |
+| 6820 | 4 | 97.5% | 96.5% |  |  |
+| 6819 | 4 | 97.7% | 95.6% |  |  |
+| 6818 | 4 | 97.5% | 98.0% |  |  |
 | 6817 | 4 | 97.4% | 95.6% |  |  |
 | 6816 | 4 | 97.9% | 96.0% |  |  |
 | 6815 | 4 | 97.7% | 97.5% |  |  |
@@ -87,9 +94,3 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 6811 | 4 | 97.8% | 94.6% |  |  |
 | 6810 | 4 | 97.6% | 95.0% |  |  |
 | 6809 | 4 | 97.7% | 95.1% |  |  |
-| 6808 | 4 | 97.7% | 96.1% |  |  |
-| 6807 | 4 | 97.7% | 96.5% |  |  |
-| 6806 | 4 | 97.7% | 96.5% |  |  |
-| 6805 | 4 | 97.8% | 96.1% |  |  |
-| 6804 | 4 | 97.4% | 96.6% |  |  |
-| 6803 | 4 | 97.5% | 97.1% |  |  |

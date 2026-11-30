@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 7009, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 7018, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 311.4 h on 137,177,332 examples (started 2026-10-27, updated 2026-11-30 10:29 UTC)
+- **Trained for:** 312.4 h on 137,353,276 examples (started 2026-10-27, updated 2026-11-30 11:37 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×2.27
-- `kind:direct_to` ×1.53
-- `kind:frequency` ×1.33
-- `kind:line_up` ×1.31
-- `noise:truncate` ×1.29
-- `kind:altitude` ×1.17
-- `noise:hesitation` ×1.14
-- `noise:misheard` ×1.14
+- `kind:hold_short` ×1.6
+- `kind:speed` ×1.57
+- `kind:cleared_for_takeoff` ×1.56
+- `noise:truncate` ×1.5
+- `kind:frequency` ×1.34
+- `kind:line_up` ×1.29
+- `kind:direct_to` ×1.23
+- `noise:misheard` ×1.01
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 7018 | 4 | 97.6% | 96.5% |  |  |
+| 7017 | 4 | 97.8% | 95.1% |  |  |
+| 7016 | 4 | 97.4% | 97.1% |  |  |
+| 7015 | 4 | 97.8% | 96.5% |  |  |
+| 7014 | 4 | 97.7% | 96.5% |  |  |
+| 7013 | 4 | 97.8% | 97.5% |  |  |
+| 7012 | 4 | 97.7% | 95.6% |  |  |
+| 7011 | 4 | 97.6% | 96.0% |  |  |
+| 7010 | 4 | 97.7% | 96.1% |  |  |
 | 7009 | 4 | 97.7% | 97.0% |  |  |
 | 7008 | 4 | 97.5% | 98.0% |  |  |
 | 7007 | 4 | 97.5% | 97.5% |  |  |
 | 7006 | 4 | 97.5% | 96.1% |  |  |
 | 7005 | 4 | 97.8% | 95.6% |  |  |
 | 7004 | 4 | 97.7% | 96.6% |  |  |
-| 7003 | 4 | 97.7% | 94.1% |  |  |
-| 7002 | 4 | 97.5% | 94.1% |  |  |
-| 7001 | 4 | 97.9% | 95.1% |  |  |
-| 7000 | 4 | 97.9% | 96.5% |  |  |
-| 6999 | 4 | 97.6% | 95.6% |  |  |
-| 6998 | 4 | 97.7% | 95.6% |  |  |
-| 6997 | 4 | 97.5% | 95.6% |  |  |
-| 6996 | 4 | 97.8% | 97.0% |  |  |
-| 6995 | 4 | 97.8% | 95.6% |  |  |

@@ -47,7 +47,7 @@ Without a key, the Scenario tab, the tagger and rule-based parsers, the radar, t
   - 86.3% exact clearances on the blind seven-airport set with fine-tuned Glimmer ([`results/parser-eval.md`](results/parser-eval.md)).
   - A real squawk readback error flagged in all 8 runs, cleanly in 3 ([Checking a recording](#checking-a-recording)).
   - The weak point: Voice Transcribe gets about 57% of callsigns right on accented real radio, so every alert goes to a human reviewer.
-- **Meta Open Weights bonus.** Muse Glimmer 30B (Apache-2.0), fine-tuned on synthetic data only, has the most exact clearances and the best item F1 of the four parsers on the blind set (Spark is better on callsigns). A unit can run it on its own GPU, so transcripts need not leave the building ([Fine-tuned Muse Glimmer](#fine-tuned-muse-glimmer)).
+- **Meta Open Weights bonus.** Muse Glimmer 30B (Apache-2.0), fine-tuned on synthetic data only, is statistically tied with Muse Spark for the best parser on the blind set: 86.3% exact clearances against Spark's 87.0% (mean of five runs), with overlapping confidence intervals ([Confidence intervals](#confidence-intervals-and-run-to-run-variance)). Unlike Spark, it gives a unit a fixed model it can run on its own GPU, so transcripts need not leave the building ([Fine-tuned Muse Glimmer](#fine-tuned-muse-glimmer)).
 - **Best Agentic bonus.** For any alert, a Muse Spark agent chooses which tool calls to make (transmissions, ADS-B track, other alerts) and files a schema-checked occurrence report for a human to review. A real report and its tool trace are under [Occurrence reports](#occurrence-reports). The tagger's training is a second loop: it finds its own mistakes, weights practice toward them and keeps a new model only if it does better ([A parser that trains itself](#a-parser-that-trains-itself)).
 
 ## How it works
@@ -68,7 +68,7 @@ flowchart LR
 - **Understanding clearances.** Each turn becomes a structured clearance: callsign, instruction, altitude, heading, speed, frequency, runway, squawk.
 - **Two checks.** The readback against the clearance, and the aircraft's ADS-B track against the clearance (for example, cleared to FL100 but still descending through it).
 - **Explaining what happened.** For any alert, a Muse Spark agent pulls the transmissions, ADS-B track and other alerts it needs through tool calls and drafts a structured occurrence report.
-- **On-premises parsing.** Air navigation providers are wary of sending radio content to a cloud service. Readback's own tagger parses clearances on a CPU, with no network. For a unit with a GPU there is also **Muse Glimmer 30B fine-tuned as Readback's parser** (open weights, a 0.1B-parameter LoRA adapter). On the blind real-radio test it has the most exact clearances and the best item F1 (Spark is better on callsigns), and it can run on the unit's own hardware ([below](#fine-tuned-muse-glimmer)).
+- **On-premises parsing.** Air navigation providers are wary of sending radio content to a cloud service. Readback's own tagger parses clearances on a CPU, with no network. For a unit with a GPU there is also **Muse Glimmer 30B fine-tuned as Readback's parser** (open weights, a 0.1B-parameter LoRA adapter). On the blind real-radio test it is statistically tied with Spark for the best parser, and it can run on the unit's own hardware ([below](#fine-tuned-muse-glimmer)).
 
 ## Status
 
@@ -81,7 +81,7 @@ flowchart LR
 | Oct 27 | A blind real-radio test for the tagger on ATCO2 (seven airports). Set 1 showed the tagger had overfit to Prague; generator v3 widened the phraseology, and a fresh set 2 now measures it. |
 | Oct 28 | First live Meta API runs. The Voice Transcribe go/no-go on 300 real-radio transcriptions came back CAUTION: digits pass, callsigns don't. Muse Spark was scored as a parser. Voice Transcribe and Spark now run live in the radar UI. Heard callsigns are matched to ADS-B, and the recognizer's stutters are dropped. On transcribed radio audio, the monitor catches all 68 planted problems. |
 | Oct 29 | Recordings: drop any audio file in the browser, and it is cut into transmissions at the silences, transcribed and checked. On a real Prague recording it catches a squawk read back as 1402 instead of 1404. Occurrence-report agent (Muse Spark with tool calls). Speaker roles from what is said ("ready for", "request") and from who was just addressed; a misheard callsign recovered from the flight number. Spark and the tagger scored on the blind set. Docker image, built and smoke-tested in CI. |
-| Oct 29 | Muse Glimmer 30B fine-tuned as the clearance parser: QLoRA on one H100 (Modal), 20,000 synthetic transmissions, 49 minutes. On the blind seven-airport set it scores 86.3% exact and 92.1% item F1, the best of the four parsers, and it flags fewer real pairs than Spark. |
+| Oct 29 | Muse Glimmer 30B fine-tuned as the clearance parser: QLoRA on one H100 (Modal), 20,000 synthetic transmissions, 49 minutes. On the blind seven-airport set it scores 86.3% exact and 92.1% item F1, level with Spark (the Dec 1 confidence intervals show no significant difference), and it flags fewer real pairs than Spark. |
 | Oct 29 | Generator v4: cut-off clips are labeled only from what can still be heard. Most of the tagger's last level-3 mistakes were labels no parser could learn. |
 | Oct 29 | One product UI: Monitor, Review and Training share a sidebar with navigation, a UTC clock and live status for Voice Transcribe, Spark, Glimmer and the on-prem tagger; metric cards; keyboard shortcuts for reviewers; phone layouts. |
 | Oct 29 | Review console for quality and safety teams. Recordings up to 4 hours are checked as background jobs with progress, and a transmission Voice Transcribe fails on is skipped instead of failing the shift. Everything is kept in SQLite: recordings, reviewer verdicts and notes, and drafted reports, so a restart loses nothing. Alert register as CSV, field precision from the verdicts, an optional access token, a retention period, and a configurable live airspace. |
@@ -191,7 +191,24 @@ These pairs are from Prague, the phraseology the rules were written for, and the
 | | Muse Spark | 85.2% | 90.5% | **95.1%** |
 | | Muse Glimmer, fine-tuned | **86.3%** | **92.1%** | 92.8% |
 
-*Exact* means the callsign and every item are right. Spark is best on callsigns it has never seen. The fine-tuned Glimmer is best overall on the blind set: most exact clearances and the best item F1, with fewer false alarms on real pairs than Spark. The tagger is close on clearance items, runs offline on a CPU in milliseconds, and raises fewer false alarms still. The UI lets you pick any of them. Spark's blind score was 85.9% in an earlier run; its answers vary slightly from run to run.
+*Exact* means the callsign and every item are right. Spark gets the most callsigns right, though not significantly more than Glimmer. The fine-tuned Glimmer and Spark are statistically tied on the blind set ([below](#confidence-intervals-and-run-to-run-variance)); Glimmer raises fewer false alarms on real pairs than Spark and its weights are fixed. The tagger is close on clearance items, runs offline on a CPU in milliseconds, and raises fewer false alarms still. The UI lets you pick any of them. Spark's blind score was 85.9% in an earlier run and averages 87.0% over five runs on Dec 1 ([below](#confidence-intervals-and-run-to-run-variance)).
+
+### Confidence intervals and run-to-run variance
+
+*Update, Dec 1.* The blind set has 263 transmissions, so one transmission is 0.4 points and a 95% interval is about ±4 points. [`results/parser-ci.md`](results/parser-ci.md) (`scripts/ci_gold.py`) adds bootstrap intervals and paired McNemar tests to the table above, from the same cached answers:
+
+| Blind set | Exact [95% CI] | Item F1 [95% CI] | Callsign [95% CI] |
+|---|---|---|---|
+| rule-based | 34.6 [28.9, 40.3] | 86.6 [81.5, 91.3] | 35.7 [30.0, 41.4] |
+| tagger (round 248) | 80.2 [75.3, 85.2] | 91.7 [88.0, 95.2] | 86.3 [82.1, 90.1] |
+| Muse Spark | 85.2 [81.0, 89.4] | 90.5 [86.4, 93.9] | 95.1 [92.4, 97.3] |
+| Muse Glimmer, fine-tuned | 86.3 [82.1, 90.5] | 92.1 [88.4, 95.4] | 92.8 [89.4, 95.8] |
+
+- Every learned parser beats the rules by a wide margin (p < 1e-24).
+- **Glimmer and Spark are tied** on all three scores (exact: p = 0.78).
+- Both beat the tagger on callsigns (p < 0.001), which is where the large models earn their keep. Their lead over the tagger on exact clearances is not significant once the six comparisons are corrected for.
+
+[`results/spark-variance.md`](results/spark-variance.md) (`scripts/spark_variance.py`) runs Spark five more times with the cache off. Exact clearances are 87.0% ± 0.5 (86.3–87.5), item F1 92.3% ± 0.7, and callsigns 94.6% ± 0.5. All five runs agree on 89% of transmissions. All five are above the October run's 85.2%. The cache key includes the model name and prompt, so the model behind `muse-spark-1.3` has most likely changed since then. That is one more reason a unit may want a fine-tuned open-weights parser whose answers stay fixed.
 
 ### Tagger after the freeze
 

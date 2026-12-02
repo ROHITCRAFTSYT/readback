@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 7384, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 7403, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 328.0 h on 144,510,142 examples (started 2026-10-27, updated 2026-12-02 04:26 UTC)
+- **Trained for:** 328.9 h on 144,881,770 examples (started 2026-10-27, updated 2026-12-02 05:27 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:hold_short` ×2.22
-- `kind:cleared_for_takeoff` ×1.81
-- `kind:direct_to` ×1.2
-- `noise:truncate` ×1.19
-- `noise:repeat` ×1.15
-- `kind:line_up` ×1.12
-- `noise:misheard` ×1.12
-- `kind:qnh` ×1.08
+- `kind:hold_short` ×1.9
+- `kind:cleared_for_takeoff` ×1.68
+- `kind:runway` ×1.33
+- `noise:truncate` ×1.18
+- `kind:direct_to` ×1.12
+- `kind:frequency` ×1.12
+- `kind:qnh` ×1.12
+- `noise:greeting` ×1.11
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 7384 | 4 | 97.5% | 95.1% |  |  |
-| 7383 | 4 | 97.6% | 95.1% |  |  |
-| 7382 | 4 | 97.5% | 97.5% |  |  |
-| 7381 | 4 | 97.7% | 97.5% |  |  |
-| 7380 | 4 | 97.6% | 97.0% |  |  |
-| 7379 | 4 | 97.8% | 95.6% |  |  |
-| 7378 | 4 | 97.8% | 95.1% |  |  |
-| 7377 | 4 | 97.7% | 98.5% |  |  |
-| 7376 | 4 | 97.7% | 95.6% |  |  |
-| 7375 | 4 | 97.5% | 95.6% |  |  |
-| 7374 | 4 | 97.8% | 96.5% |  |  |
-| 7373 | 4 | 97.8% | 96.6% |  |  |
-| 7372 | 4 | 97.6% | 95.6% |  |  |
-| 7371 | 4 | 97.5% | 97.5% |  |  |
-| 7370 | 4 | 97.5% | 95.6% |  |  |
+| 7403 | 4 | 97.6% | 95.6% |  |  |
+| 7402 | 4 | 97.6% | 96.5% |  |  |
+| 7401 | 4 | 97.5% | 95.5% |  |  |
+| 7400 | 4 | 98.0% | 95.6% |  |  |
+| 7399 | 4 | 97.7% | 97.0% |  |  |
+| 7398 | 4 | 97.8% | 95.1% |  |  |
+| 7397 | 4 | 97.7% | 95.6% |  |  |
+| 7396 | 4 | 97.9% | 97.5% |  |  |
+| 7395 | 4 | 97.7% | 95.1% |  |  |
+| 7394 | 4 | 97.6% | 97.5% |  |  |
+| 7393 | 4 | 97.7% | 95.6% |  |  |
+| 7392 | 4 | 97.7% | 95.5% |  |  |
+| 7391 | 4 | 97.6% | 95.6% |  |  |
+| 7390 | 4 | 97.9% | 94.6% |  |  |
+| 7389 | 4 | 97.6% | 97.1% |  |  |

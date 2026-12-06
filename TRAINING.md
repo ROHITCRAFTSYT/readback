@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 9331, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 9359, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 399.4 h on 182,595,826 examples (started 2026-10-27, updated 2026-12-06 09:31 UTC)
+- **Trained for:** 400.3 h on 183,143,746 examples (started 2026-10-27, updated 2026-12-06 10:32 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:qnh` ×2.01
-- `kind:hold_short` ×1.65
-- `kind:flight_level` ×1.32
-- `kind:cleared_to_land` ×1.29
-- `kind:heading` ×1.27
-- `noise:truncate` ×1.2
-- `noise:hesitation` ×1.14
-- `noise:misheard` ×1.02
+- `kind:hold_short` ×1.86
+- `noise:repeat` ×1.67
+- `kind:squawk` ×1.37
+- `kind:cleared_to_land` ×1.33
+- `noise:truncate` ×1.28
+- `kind:direct_to` ×1.2
+- `kind:line_up` ×1.14
+- `kind:altitude` ×1.13
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 9331 | 4 | 97.5% | 96.5% |  |  |
-| 9330 | 4 | 97.9% | 97.5% |  |  |
-| 9329 | 4 | 97.8% | 95.6% |  |  |
-| 9328 | 4 | 97.8% | 97.0% |  |  |
-| 9327 | 4 | 97.5% | 96.5% |  |  |
-| 9326 | 4 | 97.7% | 96.5% |  |  |
-| 9325 | 4 | 97.7% | 97.5% |  |  |
-| 9324 | 4 | 97.5% | 96.0% |  |  |
-| 9323 | 4 | 97.5% | 96.5% |  |  |
-| 9322 | 4 | 97.8% | 96.5% |  |  |
-| 9321 | 4 | 97.5% | 97.1% |  |  |
-| 9320 | 4 | 97.8% | 97.0% |  |  |
-| 9319 | 4 | 97.7% | 95.1% |  |  |
-| 9318 | 4 | 97.5% | 96.5% |  |  |
-| 9317 | 4 | 97.5% | 97.5% |  |  |
+| 9359 | 4 | 97.7% | 96.5% |  |  |
+| 9358 | 4 | 97.8% | 97.5% |  |  |
+| 9357 | 4 | 97.7% | 96.0% |  |  |
+| 9356 | 4 | 97.5% | 98.0% |  |  |
+| 9355 | 4 | 97.5% | 97.0% |  |  |
+| 9354 | 4 | 97.8% | 95.1% |  |  |
+| 9353 | 4 | 97.7% | 97.1% |  |  |
+| 9352 | 4 | 97.5% | 97.5% |  |  |
+| 9351 | 4 | 97.9% | 94.6% |  |  |
+| 9350 | 4 | 97.5% | 95.6% |  |  |
+| 9349 | 4 | 97.5% | 96.1% |  |  |
+| 9348 | 4 | 97.5% | 95.6% |  |  |
+| 9347 | 4 | 97.7% | 97.0% |  |  |
+| 9346 | 4 | 97.5% | 96.1% |  |  |
+| 9345 | 4 | 97.5% | 95.1% |  |  |

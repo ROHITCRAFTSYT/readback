@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 10458, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 10484, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 440.9 h on 204,640,750 examples (started 2026-10-27, updated 2026-12-08 14:40 UTC)
+- **Trained for:** 441.8 h on 205,149,802 examples (started 2026-10-27, updated 2026-12-08 15:43 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×1.72
-- `kind:hold_short` ×1.52
-- `kind:direct_to` ×1.51
-- `kind:line_up` ×1.47
-- `noise:truncate` ×1.42
-- `kind:squawk` ×1.4
-- `kind:frequency` ×1.35
-- `kind:heading` ×1.18
+- `kind:cleared_for_takeoff` ×1.75
+- `kind:hold_short` ×1.69
+- `kind:line_up` ×1.5
+- `kind:direct_to` ×1.44
+- `noise:truncate` ×1.19
+- `kind:frequency` ×1.16
+- `kind:cleared_to_land` ×1.09
+- `noise:distractor` ×1.05
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 10458 | 4 | 97.9% | 96.1% |  |  |
-| 10457 | 4 | 97.9% | 95.6% |  |  |
-| 10456 | 4 | 97.7% | 96.0% |  |  |
-| 10455 | 4 | 97.5% | 98.0% |  |  |
-| 10454 | 4 | 97.8% | 96.5% |  |  |
-| 10453 | 4 | 97.9% | 95.1% |  |  |
-| 10452 | 4 | 97.5% | 96.0% |  |  |
-| 10451 | 4 | 97.5% | 96.1% |  |  |
-| 10450 | 4 | 97.5% | 96.5% |  |  |
-| 10449 | 4 | 97.6% | 96.5% |  |  |
-| 10448 | 4 | 97.8% | 97.5% |  |  |
-| 10447 | 4 | 97.9% | 97.5% |  |  |
-| 10446 | 4 | 97.7% | 95.1% |  |  |
-| 10445 | 4 | 97.6% | 97.5% |  |  |
-| 10444 | 4 | 97.6% | 96.1% |  |  |
+| 10484 | 4 | 97.8% | 97.5% |  |  |
+| 10483 | 4 | 97.5% | 97.5% |  |  |
+| 10482 | 4 | 97.8% | 95.6% |  |  |
+| 10481 | 4 | 97.6% | 96.0% |  |  |
+| 10480 | 4 | 97.6% | 96.0% |  |  |
+| 10479 | 4 | 97.8% | 96.1% |  |  |
+| 10478 | 4 | 97.7% | 95.6% |  |  |
+| 10477 | 4 | 98.0% | 96.0% |  |  |
+| 10476 | 4 | 97.4% | 95.1% |  |  |
+| 10475 | 4 | 97.7% | 96.1% |  |  |
+| 10474 | 4 | 97.6% | 96.0% |  |  |
+| 10473 | 4 | 97.5% | 95.6% |  |  |
+| 10472 | 4 | 97.8% | 96.0% |  |  |
+| 10471 | 4 | 97.4% | 97.5% |  |  |
+| 10470 | 4 | 97.5% | 94.6% |  |  |

@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 10484, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 10509, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 441.8 h on 205,149,802 examples (started 2026-10-27, updated 2026-12-08 15:43 UTC)
+- **Trained for:** 442.7 h on 205,639,012 examples (started 2026-10-27, updated 2026-12-08 16:43 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,13 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×1.75
-- `kind:hold_short` ×1.69
-- `kind:line_up` ×1.5
-- `kind:direct_to` ×1.44
-- `noise:truncate` ×1.19
-- `kind:frequency` ×1.16
-- `kind:cleared_to_land` ×1.09
-- `noise:distractor` ×1.05
+- `kind:hold_short` ×2.58
+- `kind:line_up` ×1.94
+- `kind:cleared_for_takeoff` ×1.68
+- `noise:truncate` ×1.24
+- `noise:correction` ×1.01
+- `noise:misheard` ×1.01
+- `noise:station` ×1.01
 
 ## Daily fresh checks
 
@@ -79,18 +78,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 10484 | 4 | 97.8% | 97.5% |  |  |
-| 10483 | 4 | 97.5% | 97.5% |  |  |
-| 10482 | 4 | 97.8% | 95.6% |  |  |
-| 10481 | 4 | 97.6% | 96.0% |  |  |
-| 10480 | 4 | 97.6% | 96.0% |  |  |
-| 10479 | 4 | 97.8% | 96.1% |  |  |
-| 10478 | 4 | 97.7% | 95.6% |  |  |
-| 10477 | 4 | 98.0% | 96.0% |  |  |
-| 10476 | 4 | 97.4% | 95.1% |  |  |
-| 10475 | 4 | 97.7% | 96.1% |  |  |
-| 10474 | 4 | 97.6% | 96.0% |  |  |
-| 10473 | 4 | 97.5% | 95.6% |  |  |
-| 10472 | 4 | 97.8% | 96.0% |  |  |
-| 10471 | 4 | 97.4% | 97.5% |  |  |
-| 10470 | 4 | 97.5% | 94.6% |  |  |
+| 10509 | 4 | 97.5% | 96.1% |  |  |
+| 10508 | 4 | 97.5% | 95.1% |  |  |
+| 10507 | 4 | 97.6% | 96.1% |  |  |
+| 10506 | 4 | 97.7% | 98.0% |  |  |
+| 10505 | 4 | 97.7% | 97.5% |  |  |
+| 10504 | 4 | 97.8% | 97.5% |  |  |
+| 10503 | 4 | 97.8% | 94.6% |  |  |
+| 10502 | 4 | 97.6% | 98.0% |  |  |
+| 10501 | 4 | 97.5% | 97.5% |  |  |
+| 10500 | 4 | 97.9% | 97.5% |  |  |
+| 10499 | 4 | 97.6% | 96.5% |  |  |
+| 10498 | 4 | 97.5% | 95.6% |  |  |
+| 10497 | 4 | 97.4% | 96.5% |  |  |
+| 10496 | 4 | 97.8% | 96.0% |  |  |
+| 10495 | 4 | 97.4% | 97.1% |  |  |

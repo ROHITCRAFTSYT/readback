@@ -1,7 +1,7 @@
 {
   "started": "2026-10-27T09:02:50Z",
   "generator_version": 4,
-  "round": 10658,
+  "round": 10671,
   "level": 4,
   "levels_passed": [
     {
@@ -23,19 +23,20 @@
   "optimal": true,
   "optimal_since": "2026-10-29T10:07:42Z",
   "lr": 0.000125,
-  "stagnant": 6520,
+  "stagnant": 6533,
   "focus": {
-    "kind:altitude": 1.62,
-    "kind:cleared_for_takeoff": 1.77,
-    "kind:cleared_to_land": 1.84,
-    "kind:direct_to": 1.9,
-    "kind:qnh": 1.05,
-    "noise:misheard": 1.12,
-    "noise:station": 1.09,
-    "noise:truncate": 1.59
+    "kind:cleared_for_takeoff": 1.54,
+    "kind:cleared_to_land": 2.47,
+    "kind:direct_to": 1.73,
+    "kind:line_up": 1.24,
+    "kind:squawk": 1.05,
+    "noise:correction": 1.45,
+    "noise:distractor": 1.08,
+    "noise:misheard": 1.09,
+    "noise:truncate": 1.39
   },
-  "examples_seen": 208553158,
-  "train_seconds": 1614534.0,
+  "examples_seen": 208807138,
+  "train_seconds": 1617974.0,
   "champion": {
     "round": 4138,
     "val": {
@@ -333,7 +334,7 @@
       }
     }
   },
-  "updated": "2026-12-09T09:53:45Z",
+  "updated": "2026-12-09T10:58:30Z",
   "reported_sets": {
     "blind": "dc90df80264b",
     "atco2_seen": "1fe59166f67d"

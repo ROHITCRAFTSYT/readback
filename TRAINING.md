@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 11266, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 11277, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 473.9 h on 220,445,770 examples (started 2026-10-27, updated 2026-12-11 05:11 UTC)
+- **Trained for:** 474.9 h on 220,660,780 examples (started 2026-10-27, updated 2026-12-11 06:21 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×1.58
-- `noise:misheard` ×1.38
-- `kind:squawk` ×1.33
-- `kind:cleared_to_land` ×1.32
-- `noise:truncate` ×1.29
-- `kind:hold_short` ×1.28
-- `kind:runway` ×1.24
-- `noise:repeat` ×1.21
+- `kind:cleared_for_takeoff` ×2.49
+- `kind:cleared_to_land` ×1.53
+- `noise:truncate` ×1.45
+- `kind:direct_to` ×1.41
+- `kind:line_up` ×1.27
+- `kind:altitude` ×1.22
+- `noise:misheard` ×1.21
+- `noise:greeting` ×1.1
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 11277 | 4 | 97.4% | 96.1% |  |  |
+| 11276 | 4 | 97.7% | 95.1% |  |  |
+| 11275 | 4 | 97.6% | 97.1% |  |  |
+| 11274 | 4 | 97.5% | 97.0% |  |  |
+| 11273 | 4 | 97.8% | 97.0% |  |  |
+| 11272 | 4 | 97.7% | 95.6% |  |  |
+| 11271 | 4 | 97.8% | 96.5% |  |  |
+| 11270 | 4 | 97.6% | 98.0% |  |  |
+| 11269 | 4 | 97.7% | 95.0% |  |  |
+| 11268 | 4 | 97.7% | 97.1% |  |  |
+| 11267 | 4 | 97.6% | 96.1% |  |  |
 | 11266 | 4 | 97.6% | 96.1% |  |  |
 | 11265 | 4 | 97.7% | 96.0% |  |  |
 | 11264 | 4 | 97.9% | 95.6% |  |  |
 | 11263 | 4 | 97.7% | 96.1% |  |  |
-| 11262 | 4 | 97.8% | 96.5% |  |  |
-| 11261 | 4 | 97.7% | 96.0% |  |  |
-| 11260 | 4 | 97.7% | 96.5% |  |  |
-| 11259 | 4 | 97.5% | 98.0% |  |  |
-| 11258 | 4 | 97.7% | 95.6% |  |  |
-| 11257 | 4 | 97.9% | 97.5% |  |  |
-| 11256 | 4 | 97.7% | 95.6% |  |  |
-| 11255 | 4 | 97.7% | 95.1% |  |  |
-| 11254 | 4 | 97.3% | 96.5% |  |  |
-| 11253 | 4 | 97.7% | 97.1% |  |  |
-| 11252 | 4 | 97.8% | 95.6% |  |  |

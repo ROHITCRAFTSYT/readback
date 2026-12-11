@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 11390, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 11401, level 4 (stress: every kind of noise at once)
 - **Champion:** round 4138
-- **Trained for:** 479.5 h on 222,871,720 examples (started 2026-10-27, updated 2026-12-11 11:36 UTC)
+- **Trained for:** 480.5 h on 223,086,490 examples (started 2026-10-27, updated 2026-12-11 12:38 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:line_up` ×1.67
-- `kind:hold_short` ×1.64
-- `kind:cleared_for_takeoff` ×1.44
-- `kind:frequency` ×1.26
-- `kind:altitude` ×1.19
-- `noise:hesitation` ×1.19
-- `noise:correction` ×1.16
-- `kind:cleared_to_land` ×1.14
+- `kind:cleared_to_land` ×2.39
+- `kind:hold_short` ×1.97
+- `kind:cleared_for_takeoff` ×1.86
+- `kind:runway` ×1.55
+- `noise:truncate` ×1.42
+- `noise:station` ×1.23
+- `noise:hesitation` ×1.21
+- `kind:qnh` ×1.2
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 11401 | 4 | 97.7% | 96.0% |  |  |
+| 11400 | 4 | 97.8% | 95.1% |  |  |
+| 11399 | 4 | 97.8% | 97.1% |  |  |
+| 11398 | 4 | 97.8% | 95.0% |  |  |
+| 11397 | 4 | 97.8% | 95.6% |  |  |
+| 11396 | 4 | 97.8% | 96.1% |  |  |
+| 11395 | 4 | 97.7% | 96.0% |  |  |
+| 11394 | 4 | 97.5% | 95.1% |  |  |
+| 11393 | 4 | 97.4% | 96.5% |  |  |
+| 11392 | 4 | 97.9% | 95.6% |  |  |
+| 11391 | 4 | 97.7% | 94.1% |  |  |
 | 11390 | 4 | 97.9% | 97.0% |  |  |
 | 11389 | 4 | 97.5% | 96.5% |  |  |
 | 11388 | 4 | 98.0% | 94.6% |  |  |
 | 11387 | 4 | 97.6% | 96.1% |  |  |
-| 11386 | 4 | 97.7% | 96.1% |  |  |
-| 11385 | 4 | 97.7% | 96.0% |  |  |
-| 11384 | 4 | 97.2% | 98.5% |  |  |
-| 11383 | 4 | 97.5% | 97.5% |  |  |
-| 11382 | 4 | 97.7% | 97.1% |  |  |
-| 11381 | 4 | 97.8% | 96.5% |  |  |
-| 11380 | 4 | 97.7% | 97.0% |  |  |
-| 11379 | 4 | 97.8% | 96.0% |  |  |
-| 11378 | 4 | 97.4% | 97.0% |  |  |
-| 11377 | 4 | 97.8% | 96.5% |  |  |
-| 11376 | 4 | 97.6% | 96.5% |  |  |

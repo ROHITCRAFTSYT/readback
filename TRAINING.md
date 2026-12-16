@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 12975, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 13012, level 4 (stress: every kind of noise at once)
 - **Champion:** round 12548
-- **Trained for:** 543.0 h on 253,871,068 examples (started 2026-10-27, updated 2026-12-15 18:02 UTC)
+- **Trained for:** 544.7 h on 254,594,740 examples (started 2026-10-27, updated 2026-12-16 06:41 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:hold_short` ×2.13
-- `kind:altitude` ×1.5
-- `kind:line_up` ×1.47
-- `kind:runway` ×1.28
-- `noise:truncate` ×1.22
-- `kind:cleared_to_land` ×1.2
-- `kind:qnh` ×1.07
-- `noise:distractor` ×1.06
+- `kind:line_up` ×1.81
+- `kind:hold_short` ×1.8
+- `kind:direct_to` ×1.74
+- `noise:truncate` ×1.28
+- `noise:misheard` ×1.16
+- `kind:frequency` ×1.14
+- `noise:greeting` ×1.11
+- `noise:repeat` ×1.07
 
 ## Daily fresh checks
 
@@ -60,7 +60,6 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Date | Champion round | Synthetic exact | Real (held-out) item F1 | Blind item F1 |
 |---|---|---|---|---|
-| 2026-12-02 | 4138 | 98.7% | 97.6% | 92.5% |
 | 2026-12-03 | 4138 | 98.5% | 97.6% | 92.5% |
 | 2026-12-04 | 4138 | 99.1% | 97.6% | 92.5% |
 | 2026-12-05 | 4138 | 98.4% | 97.6% | 92.5% |
@@ -74,23 +73,24 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 2026-12-13 | 4138 | 98.4% | 97.6% | 92.5% |
 | 2026-12-14 | 4138 | 98.7% | 97.6% | 92.5% |
 | 2026-12-15 | 12548 | 98.2% | 97.6% | 93.3% |
+| 2026-12-16 | 12548 | 98.4% | 97.6% | 93.3% |
 
 ## Recent rounds
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 12975 | 4 | 97.5% | 96.0% |  |  |
-| 12974 | 4 | 97.5% | 97.5% |  |  |
-| 12973 | 4 | 97.8% | 97.0% |  |  |
-| 12972 | 4 | 97.7% | 96.5% |  |  |
-| 12971 | 4 | 97.6% | 95.6% |  |  |
-| 12970 | 4 | 97.8% | 95.6% |  |  |
-| 12969 | 4 | 97.7% | 95.6% |  |  |
-| 12968 | 4 | 97.6% | 97.0% |  |  |
-| 12967 | 4 | 98.0% | 96.5% |  |  |
-| 12966 | 4 | 97.5% | 97.0% |  |  |
-| 12965 | 4 | 98.0% | 96.5% |  |  |
-| 12964 | 4 | 97.2% | 97.5% |  |  |
-| 12963 | 4 | 97.7% | 95.0% |  |  |
-| 12962 | 4 | 97.8% | 95.6% |  |  |
-| 12961 | 4 | 97.8% | 97.0% |  |  |
+| 13012 | 4 | 97.8% | 95.0% |  |  |
+| 13011 | 4 | 97.7% | 97.0% |  |  |
+| 13010 | 4 | 97.8% | 96.5% |  |  |
+| 13009 | 4 | 97.7% | 96.1% |  |  |
+| 13008 | 4 | 97.9% | 96.0% |  |  |
+| 13007 | 4 | 97.7% | 96.5% |  |  |
+| 13006 | 4 | 97.9% | 97.5% |  |  |
+| 13005 | 4 | 97.4% | 98.0% |  |  |
+| 13004 | 4 | 97.8% | 95.5% |  |  |
+| 13003 | 4 | 97.6% | 95.1% |  |  |
+| 13002 | 4 | 97.6% | 96.5% |  |  |
+| 13001 | 4 | 97.7% | 96.0% |  |  |
+| 13000 | 4 | 97.4% | 96.5% |  |  |
+| 12999 | 4 | 97.7% | 96.5% |  |  |
+| 12998 | 4 | 97.7% | 95.6% |  |  |

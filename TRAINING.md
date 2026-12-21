@@ -6,19 +6,19 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 14180, level 4 (stress: every kind of noise at once)
-- **Champion:** round 12548
-- **Trained for:** 593.8 h on 277,438,234 examples (started 2026-10-27, updated 2026-12-21 12:00 UTC)
+- **State:** optimal, round 14200, level 4 (stress: every kind of noise at once)
+- **Champion:** round 14189
+- **Trained for:** 594.7 h on 277,829,296 examples (started 2026-10-27, updated 2026-12-21 13:02 UTC)
 
 ## Champion vs the rule-based parser
 
 | Test | Tagger exact | Rules exact | Tagger item F1 | Rules item F1 |
 |---|---|---|---|---|
-| **Blind: ATCO2 set 2, 7 airports** (n=263) | 85.2% | 34.6% | 93.3% | 86.6% |
-| ATCO2 set 1 (retired, not blind) (n=265) | 87.2% | 36.6% | 95.4% | 85.4% |
+| **Blind: ATCO2 set 2, 7 airports** (n=263) | 84.0% | 34.6% | 92.4% | 86.6% |
+| ATCO2 set 1 (retired, not blind) (n=265) | 85.7% | 36.6% | 94.7% | 85.4% |
 | Real radio, held-out half (n=138) | 89.1% | 67.4% | 97.6% | 87.4% |
-| Real radio, dev half (n=149) | 89.9% | 78.5% | 95.5% | 86.3% |
-| Synthetic level 4 (n=2000) | 98.2% | 16.1% | 99.5% | 67.3% |
+| Real radio, dev half (n=149) | 89.3% | 78.5% | 95.6% | 86.3% |
+| Synthetic level 4 (n=2000) | 98.2% | 16.1% | 99.6% | 67.3% |
 
 *Exact*: callsign and every item right. *Item F1*: over (kind, value) pairs. The real
 transmissions are 287 UWB-ATCC clips from Prague, labeled by hand (`data/gold/`); the held-out half never influences training.
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:speed` ×1.43
-- `kind:hold_short` ×1.39
-- `kind:qnh` ×1.38
-- `kind:runway` ×1.38
-- `noise:repeat` ×1.28
-- `noise:truncate` ×1.23
-- `kind:direct_to` ×1.2
-- `kind:frequency` ×1.09
+- `kind:frequency` ×1.67
+- `kind:hold_short` ×1.67
+- `kind:line_up` ×1.62
+- `kind:runway` ×1.48
+- `noise:repeat` ×1.29
+- `noise:truncate` ×1.29
+- `noise:misheard` ×1.27
+- `noise:hesitation` ×1.05
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 14180 | 4 | 97.8% | 97.0% |  |  |
-| 14179 | 4 | 97.8% | 94.6% |  |  |
-| 14178 | 4 | 97.5% | 95.6% |  |  |
-| 14177 | 4 | 97.4% | 96.1% |  |  |
-| 14176 | 4 | 97.7% | 97.0% |  |  |
-| 14175 | 4 | 97.9% | 97.0% |  |  |
-| 14174 | 4 | 97.7% | 97.0% |  |  |
-| 14173 | 4 | 97.7% | 96.5% |  |  |
-| 14172 | 4 | 97.4% | 97.5% |  |  |
-| 14171 | 4 | 97.6% | 96.5% |  |  |
-| 14170 | 4 | 97.8% | 96.5% |  |  |
-| 14169 | 4 | 97.7% | 96.0% |  |  |
-| 14168 | 4 | 98.0% | 96.0% |  |  |
-| 14167 | 4 | 97.8% | 99.0% |  |  |
-| 14166 | 4 | 97.7% | 96.5% |  |  |
+| 14200 | 4 | 97.9% | 96.6% |  |  |
+| 14199 | 4 | 98.0% | 97.1% |  |  |
+| 14198 | 4 | 98.0% | 95.0% |  |  |
+| 14197 | 4 | 97.9% | 95.5% |  |  |
+| 14196 | 4 | 97.8% | 95.6% |  |  |
+| 14195 | 4 | 97.8% | 96.0% |  |  |
+| 14194 | 4 | 98.0% | 96.6% |  |  |
+| 14193 | 4 | 97.9% | 96.5% |  |  |
+| 14192 | 4 | 97.7% | 95.6% |  |  |
+| 14191 | 4 | 97.8% | 96.5% |  |  |
+| 14190 | 4 | 98.0% | 94.6% |  |  |
+| 14189 | 4 | 98.2% | 95.6% | yes |  |
+| 14188 | 4 | 97.8% | 96.5% |  |  |
+| 14187 | 4 | 97.5% | 97.0% |  |  |
+| 14186 | 4 | 97.8% | 94.1% |  |  |

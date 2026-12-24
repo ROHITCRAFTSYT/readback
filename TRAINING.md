@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 15231, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 15244, level 4 (stress: every kind of noise at once)
 - **Champion:** round 14189
-- **Trained for:** 640.6 h on 297,982,762 examples (started 2026-10-27, updated 2026-12-24 15:09 UTC)
+- **Trained for:** 641.5 h on 298,236,718 examples (started 2026-10-27, updated 2026-12-24 16:12 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,13 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:hold_short` ×2.11
-- `kind:line_up` ×1.95
-- `kind:cleared_for_takeoff` ×1.42
-- `kind:cleared_to_land` ×1.38
-- `noise:truncate` ×1.27
-- `kind:runway` ×1.21
-- `kind:frequency` ×1.03
+- `kind:cleared_for_takeoff` ×1.73
+- `kind:cleared_to_land` ×1.6
+- `kind:direct_to` ×1.55
+- `noise:truncate` ×1.52
+- `kind:speed` ×1.45
+- `kind:runway` ×1.39
+- `kind:frequency` ×1.37
+- `noise:misheard` ×1.21
 
 ## Daily fresh checks
 
@@ -78,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 15244 | 4 | 97.5% | 96.5% |  |  |
+| 15243 | 4 | 97.8% | 96.5% |  |  |
+| 15242 | 4 | 97.7% | 95.6% |  |  |
+| 15241 | 4 | 97.8% | 94.1% |  |  |
+| 15240 | 4 | 97.8% | 95.1% |  |  |
+| 15239 | 4 | 97.9% | 95.6% |  |  |
+| 15238 | 4 | 97.6% | 96.0% |  |  |
+| 15237 | 4 | 98.1% | 95.6% |  |  |
+| 15236 | 4 | 97.7% | 94.6% |  |  |
+| 15235 | 4 | 97.8% | 95.6% |  |  |
+| 15234 | 4 | 97.8% | 95.6% |  |  |
+| 15233 | 4 | 97.9% | 96.1% |  |  |
+| 15232 | 4 | 97.8% | 95.1% |  |  |
 | 15231 | 4 | 97.7% | 95.6% |  |  |
 | 15230 | 4 | 97.8% | 95.1% |  |  |
-| 15229 | 4 | 97.7% | 95.1% |  |  |
-| 15228 | 4 | 97.7% | 97.0% |  |  |
-| 15227 | 4 | 97.9% | 95.0% |  |  |
-| 15226 | 4 | 97.8% | 96.5% |  |  |
-| 15225 | 4 | 97.7% | 97.5% |  |  |
-| 15224 | 4 | 97.5% | 96.5% |  |  |
-| 15223 | 4 | 97.9% | 97.0% |  |  |
-| 15222 | 4 | 97.5% | 96.0% |  |  |
-| 15221 | 4 | 98.1% | 96.1% |  |  |
-| 15220 | 4 | 97.8% | 96.5% |  |  |
-| 15219 | 4 | 98.0% | 96.5% |  |  |
-| 15218 | 4 | 97.5% | 95.6% |  |  |
-| 15217 | 4 | 97.5% | 94.6% |  |  |

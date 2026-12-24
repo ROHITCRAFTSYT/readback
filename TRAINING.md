@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 15280, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 15286, level 4 (stress: every kind of noise at once)
 - **Champion:** round 14189
-- **Trained for:** 643.4 h on 298,940,896 examples (started 2026-10-27, updated 2026-12-24 18:15 UTC)
+- **Trained for:** 644.4 h on 299,057,986 examples (started 2026-10-27, updated 2026-12-24 19:18 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×1.98
-- `kind:hold_short` ×1.85
-- `kind:frequency` ×1.39
-- `kind:line_up` ×1.32
-- `noise:misheard` ×1.21
-- `noise:truncate` ×1.21
-- `noise:repeat` ×1.13
-- `noise:hesitation` ×1.07
+- `kind:cleared_for_takeoff` ×2.02
+- `kind:cleared_to_land` ×1.48
+- `kind:speed` ×1.32
+- `noise:truncate` ×1.32
+- `kind:hold_short` ×1.3
+- `kind:runway` ×1.24
+- `kind:direct_to` ×1.17
+- `kind:frequency` ×1.12
 
 ## Daily fresh checks
 
@@ -60,7 +60,6 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Date | Champion round | Synthetic exact | Real (held-out) item F1 | Blind item F1 |
 |---|---|---|---|---|
-| 2026-12-11 | 4138 | 98.5% | 97.6% | 92.5% |
 | 2026-12-12 | 4138 | 98.4% | 97.6% | 92.5% |
 | 2026-12-13 | 4138 | 98.4% | 97.6% | 92.5% |
 | 2026-12-14 | 4138 | 98.7% | 97.6% | 92.5% |
@@ -74,11 +73,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 2026-12-22 | 14189 | 98.7% | 97.6% | 92.4% |
 | 2026-12-23 | 14189 | 98.9% | 97.6% | 92.4% |
 | 2026-12-24 | 14189 | 98.0% | 97.6% | 92.4% |
+| 2026-12-25 | 14189 | 98.3% | 97.6% | 92.4% |
 
 ## Recent rounds
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 15286 | 4 | 97.9% | 97.0% |  |  |
+| 15285 | 4 | 97.8% | 97.1% |  |  |
+| 15284 | 4 | 97.9% | 96.0% |  |  |
+| 15283 | 4 | 98.0% | 96.0% |  |  |
+| 15282 | 4 | 97.5% | 96.5% |  |  |
+| 15281 | 4 | 97.7% | 97.1% |  |  |
 | 15280 | 4 | 97.8% | 94.6% |  |  |
 | 15279 | 4 | 97.8% | 96.5% |  |  |
 | 15278 | 4 | 97.9% | 98.0% |  |  |
@@ -88,9 +94,3 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 15274 | 4 | 97.6% | 97.0% |  |  |
 | 15273 | 4 | 97.5% | 98.0% |  |  |
 | 15272 | 4 | 97.6% | 96.5% |  |  |
-| 15271 | 4 | 97.5% | 96.5% |  |  |
-| 15270 | 4 | 97.6% | 97.0% |  |  |
-| 15269 | 4 | 97.9% | 95.0% |  |  |
-| 15268 | 4 | 97.8% | 97.5% |  |  |
-| 15267 | 4 | 97.7% | 96.0% |  |  |
-| 15266 | 4 | 97.8% | 95.6% |  |  |

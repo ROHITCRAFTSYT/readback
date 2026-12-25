@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 15618, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 15621, level 4 (stress: every kind of noise at once)
 - **Champion:** round 14189
-- **Trained for:** 665.9 h on 305,547,262 examples (started 2026-10-27, updated 2026-12-25 19:09 UTC)
+- **Trained for:** 666.9 h on 305,605,720 examples (started 2026-10-27, updated 2026-12-25 20:18 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:line_up` ×2.28
-- `kind:hold_short` ×1.7
-- `kind:cleared_for_takeoff` ×1.66
-- `kind:direct_to` ×1.6
-- `noise:truncate` ×1.47
-- `kind:cleared_to_land` ×1.19
-- `noise:misheard` ×1.12
-- `noise:distractor` ×1.08
+- `kind:cleared_for_takeoff` ×1.65
+- `kind:cleared_to_land` ×1.43
+- `kind:hold_short` ×1.35
+- `noise:greeting` ×1.26
+- `kind:speed` ×1.25
+- `noise:correction` ×1.21
+- `noise:truncate` ×1.16
+- `noise:station` ×1.08
 
 ## Daily fresh checks
 
@@ -79,6 +79,9 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 15621 | 4 | 98.0% | 96.0% |  |  |
+| 15620 | 4 | 97.7% | 96.0% |  |  |
+| 15619 | 4 | 97.9% | 95.1% |  |  |
 | 15618 | 4 | 97.6% | 96.0% |  |  |
 | 15617 | 4 | 97.4% | 98.0% |  |  |
 | 15616 | 4 | 97.7% | 97.0% |  |  |
@@ -91,6 +94,3 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 15609 | 4 | 98.0% | 96.0% |  |  |
 | 15608 | 4 | 97.9% | 94.1% |  |  |
 | 15607 | 4 | 98.0% | 95.6% |  |  |
-| 15606 | 4 | 97.8% | 97.5% |  |  |
-| 15605 | 4 | 97.8% | 95.5% |  |  |
-| 15604 | 4 | 97.9% | 95.6% |  |  |

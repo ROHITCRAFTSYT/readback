@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 15611, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 15618, level 4 (stress: every kind of noise at once)
 - **Champion:** round 14189
-- **Trained for:** 663.6 h on 305,410,570 examples (started 2026-10-27, updated 2026-12-25 16:40 UTC)
+- **Trained for:** 665.9 h on 305,547,262 examples (started 2026-10-27, updated 2026-12-25 19:09 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,13 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:direct_to` ×2.27
-- `kind:cleared_for_takeoff` ×1.89
-- `kind:heading` ×1.38
-- `noise:hesitation` ×1.19
-- `kind:altitude` ×1.18
-- `noise:truncate` ×1.16
-- `kind:squawk` ×1.09
+- `kind:line_up` ×2.28
+- `kind:hold_short` ×1.7
+- `kind:cleared_for_takeoff` ×1.66
+- `kind:direct_to` ×1.6
+- `noise:truncate` ×1.47
+- `kind:cleared_to_land` ×1.19
+- `noise:misheard` ×1.12
+- `noise:distractor` ×1.08
 
 ## Daily fresh checks
 
@@ -59,7 +60,6 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Date | Champion round | Synthetic exact | Real (held-out) item F1 | Blind item F1 |
 |---|---|---|---|---|
-| 2026-12-12 | 4138 | 98.4% | 97.6% | 92.5% |
 | 2026-12-13 | 4138 | 98.4% | 97.6% | 92.5% |
 | 2026-12-14 | 4138 | 98.7% | 97.6% | 92.5% |
 | 2026-12-15 | 12548 | 98.2% | 97.6% | 93.3% |
@@ -73,11 +73,19 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 2026-12-23 | 14189 | 98.9% | 97.6% | 92.4% |
 | 2026-12-24 | 14189 | 98.0% | 97.6% | 92.4% |
 | 2026-12-25 | 14189 | 98.3% | 97.6% | 92.4% |
+| 2026-12-26 | 14189 | 98.4% | 97.6% | 92.4% |
 
 ## Recent rounds
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 15618 | 4 | 97.6% | 96.0% |  |  |
+| 15617 | 4 | 97.4% | 98.0% |  |  |
+| 15616 | 4 | 97.7% | 97.0% |  |  |
+| 15615 | 4 | 97.9% | 96.1% |  |  |
+| 15614 | 4 | 97.5% | 96.0% |  |  |
+| 15613 | 4 | 97.9% | 97.0% |  |  |
+| 15612 | 4 | 97.7% | 98.5% |  |  |
 | 15611 | 4 | 97.8% | 95.6% |  |  |
 | 15610 | 4 | 98.0% | 95.1% |  |  |
 | 15609 | 4 | 98.0% | 96.0% |  |  |
@@ -86,10 +94,3 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 15606 | 4 | 97.8% | 97.5% |  |  |
 | 15605 | 4 | 97.8% | 95.5% |  |  |
 | 15604 | 4 | 97.9% | 95.6% |  |  |
-| 15603 | 4 | 97.9% | 96.0% |  |  |
-| 15602 | 4 | 97.8% | 96.0% |  |  |
-| 15601 | 4 | 97.7% | 95.1% |  |  |
-| 15600 | 4 | 97.7% | 95.1% |  |  |
-| 15599 | 4 | 97.8% | 97.5% |  |  |
-| 15598 | 4 | 98.0% | 95.0% |  |  |
-| 15597 | 4 | 97.6% | 96.1% |  |  |

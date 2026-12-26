@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 15780, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 15804, level 4 (stress: every kind of noise at once)
 - **Champion:** round 14189
-- **Trained for:** 678.6 h on 308,711,314 examples (started 2026-10-27, updated 2026-12-26 09:14 UTC)
+- **Trained for:** 679.5 h on 309,180,130 examples (started 2026-10-27, updated 2026-12-26 10:16 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_to_land` ×1.79
-- `kind:hold_short` ×1.4
-- `noise:truncate` ×1.31
-- `kind:cleared_for_takeoff` ×1.25
-- `noise:repeat` ×1.25
-- `kind:flight_level` ×1.14
-- `noise:greeting` ×1.13
-- `noise:station` ×1.02
+- `kind:cleared_for_takeoff` ×2.42
+- `noise:correction` ×1.5
+- `noise:truncate` ×1.3
+- `kind:heading` ×1.25
+- `kind:cleared_to_land` ×1.18
+- `kind:direct_to` ×1.18
+- `noise:repeat` ×1.15
+- `kind:hold_short` ×1.13
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
-| 15780 | 4 | 97.8% | 96.0% |  |  |
-| 15779 | 4 | 97.7% | 95.0% |  |  |
-| 15778 | 4 | 97.8% | 96.5% |  |  |
-| 15777 | 4 | 97.7% | 96.5% |  |  |
-| 15776 | 4 | 97.6% | 96.0% |  |  |
-| 15775 | 4 | 97.8% | 96.1% |  |  |
-| 15774 | 4 | 98.0% | 97.0% |  |  |
-| 15773 | 4 | 97.8% | 98.0% |  |  |
-| 15772 | 4 | 97.8% | 97.1% |  |  |
-| 15771 | 4 | 97.7% | 95.5% |  |  |
-| 15770 | 4 | 98.0% | 94.6% |  |  |
-| 15769 | 4 | 97.9% | 95.6% |  |  |
-| 15768 | 4 | 97.9% | 96.5% |  |  |
-| 15767 | 4 | 97.7% | 97.5% |  |  |
-| 15766 | 4 | 97.8% | 95.5% |  |  |
+| 15804 | 4 | 97.6% | 96.5% |  |  |
+| 15803 | 4 | 97.8% | 96.1% |  |  |
+| 15802 | 4 | 98.0% | 96.0% |  |  |
+| 15801 | 4 | 97.8% | 98.5% |  |  |
+| 15800 | 4 | 97.9% | 96.0% |  |  |
+| 15799 | 4 | 97.9% | 94.6% |  |  |
+| 15798 | 4 | 97.7% | 98.0% |  |  |
+| 15797 | 4 | 97.8% | 96.0% |  |  |
+| 15796 | 4 | 97.8% | 97.5% |  |  |
+| 15795 | 4 | 97.7% | 94.6% |  |  |
+| 15794 | 4 | 97.9% | 97.0% |  |  |
+| 15793 | 4 | 97.8% | 95.6% |  |  |
+| 15792 | 4 | 97.7% | 96.0% |  |  |
+| 15791 | 4 | 97.8% | 95.1% |  |  |
+| 15790 | 4 | 97.9% | 96.1% |  |  |

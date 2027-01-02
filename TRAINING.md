@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 17625, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 17631, level 4 (stress: every kind of noise at once)
 - **Champion:** round 17457
-- **Trained for:** 753.7 h on 344,776,894 examples (started 2026-10-27, updated 2027-01-02 02:19 UTC)
+- **Trained for:** 754.7 h on 344,894,038 examples (started 2026-10-27, updated 2027-01-02 03:31 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:line_up` ×2.19
-- `kind:cleared_for_takeoff` ×1.5
-- `kind:runway` ×1.31
-- `kind:hold_short` ×1.29
-- `noise:truncate` ×1.25
-- `noise:hesitation` ×1.07
-- `noise:misheard` ×1.07
-- `kind:speed` ×1.01
+- `kind:cleared_for_takeoff` ×1.99
+- `kind:frequency` ×1.51
+- `kind:line_up` ×1.4
+- `noise:truncate` ×1.29
+- `noise:correction` ×1.21
+- `noise:hesitation` ×1.16
+- `noise:repeat` ×1.15
+- `kind:qnh` ×1.11
 
 ## Daily fresh checks
 
@@ -79,6 +79,12 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 17631 | 4 | 97.6% | 96.6% |  |  |
+| 17630 | 4 | 97.8% | 96.5% |  |  |
+| 17629 | 4 | 97.8% | 94.6% |  |  |
+| 17628 | 4 | 97.7% | 96.1% |  |  |
+| 17627 | 4 | 97.5% | 95.6% |  |  |
+| 17626 | 4 | 97.8% | 96.6% |  |  |
 | 17625 | 4 | 97.7% | 96.5% |  |  |
 | 17624 | 4 | 97.8% | 95.1% |  |  |
 | 17623 | 4 | 97.9% | 97.0% |  |  |
@@ -88,9 +94,3 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 | 17619 | 4 | 97.9% | 96.5% |  |  |
 | 17618 | 4 | 97.9% | 97.5% |  |  |
 | 17617 | 4 | 97.7% | 95.6% |  |  |
-| 17616 | 4 | 97.5% | 96.5% |  |  |
-| 17615 | 4 | 97.8% | 97.5% |  |  |
-| 17614 | 4 | 97.9% | 97.1% |  |  |
-| 17613 | 4 | 97.7% | 96.1% |  |  |
-| 17612 | 4 | 97.9% | 96.0% |  |  |
-| 17611 | 4 | 97.6% | 96.5% |  |  |

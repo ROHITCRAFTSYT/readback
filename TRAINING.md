@@ -6,9 +6,9 @@ transmissions it never trains on. This page is rewritten after every round by
 `scripts/train_tagger.py`; the live dashboard is the Training tab of
 `uv run readback-ui`.
 
-- **State:** optimal, round 17631, level 4 (stress: every kind of noise at once)
+- **State:** optimal, round 17642, level 4 (stress: every kind of noise at once)
 - **Champion:** round 17457
-- **Trained for:** 754.7 h on 344,894,038 examples (started 2026-10-27, updated 2027-01-02 03:31 UTC)
+- **Trained for:** 755.6 h on 345,108,964 examples (started 2026-10-27, updated 2027-01-02 04:34 UTC)
 
 ## Champion vs the rule-based parser
 
@@ -45,14 +45,14 @@ still scored, as a check on those changes, and is never trained on.
 
 Practice is weighted toward what the champion got wrong in its last probe:
 
-- `kind:cleared_for_takeoff` ×1.99
-- `kind:frequency` ×1.51
-- `kind:line_up` ×1.4
-- `noise:truncate` ×1.29
-- `noise:correction` ×1.21
-- `noise:hesitation` ×1.16
-- `noise:repeat` ×1.15
-- `kind:qnh` ×1.11
+- `kind:hold_short` ×1.56
+- `noise:hesitation` ×1.46
+- `noise:truncate` ×1.35
+- `kind:squawk` ×1.31
+- `kind:cleared_for_takeoff` ×1.26
+- `kind:cleared_to_land` ×1.15
+- `kind:altitude` ×1.14
+- `kind:frequency` ×1.12
 
 ## Daily fresh checks
 
@@ -79,18 +79,18 @@ A new date-seeded level-3 test set every day, plus the real transmissions.
 
 | Round | Level | Candidate exact | Real dev F1 | Promoted | Note |
 |---|---|---|---|---|---|
+| 17642 | 4 | 97.8% | 95.6% |  |  |
+| 17641 | 4 | 97.8% | 96.5% |  |  |
+| 17640 | 4 | 97.8% | 97.1% |  |  |
+| 17639 | 4 | 98.0% | 96.5% |  |  |
+| 17638 | 4 | 97.9% | 96.5% |  |  |
+| 17637 | 4 | 98.0% | 96.1% |  |  |
+| 17636 | 4 | 97.8% | 96.5% |  |  |
+| 17635 | 4 | 97.9% | 95.6% |  |  |
+| 17634 | 4 | 97.7% | 98.5% |  |  |
+| 17633 | 4 | 97.9% | 95.6% |  |  |
+| 17632 | 4 | 97.8% | 95.6% |  |  |
 | 17631 | 4 | 97.6% | 96.6% |  |  |
 | 17630 | 4 | 97.8% | 96.5% |  |  |
 | 17629 | 4 | 97.8% | 94.6% |  |  |
 | 17628 | 4 | 97.7% | 96.1% |  |  |
-| 17627 | 4 | 97.5% | 95.6% |  |  |
-| 17626 | 4 | 97.8% | 96.6% |  |  |
-| 17625 | 4 | 97.7% | 96.5% |  |  |
-| 17624 | 4 | 97.8% | 95.1% |  |  |
-| 17623 | 4 | 97.9% | 97.0% |  |  |
-| 17622 | 4 | 97.6% | 97.1% |  |  |
-| 17621 | 4 | 98.0% | 96.5% |  |  |
-| 17620 | 4 | 97.6% | 95.6% |  |  |
-| 17619 | 4 | 97.9% | 96.5% |  |  |
-| 17618 | 4 | 97.9% | 97.5% |  |  |
-| 17617 | 4 | 97.7% | 95.6% |  |  |
